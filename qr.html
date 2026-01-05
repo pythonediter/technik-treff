@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Technik-Treff – QR-Code</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+body { margin: 0; background: white; font-family: Arial, sans-serif; }
+.page { width: 210mm; height: 297mm; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+h1 { font-size: 48px; margin-bottom: 20px; }
+p { font-size: 28px; margin-bottom: 40px; }
+#qrcode { margin-bottom: 40px; }
+.hint { font-size: 24px; color: #333; }
+</style>
+</head>
+<body>
+
+<div class="page">
+<h1>Technik-Treff</h1>
+<p>Scannen Sie den QR-Code<br>und füllen Sie das Formular aus</p>
+<div id="qrcode"></div>
+<div class="hint">📱 Kamera öffnen → QR-Code scannen</div>
+</div>
+
+<script>
+const formularURL = "https://pythonediter.github.io/technik-treff/kennenlernen.html";
+
+new QRCode(document.getElementById("qrcode"), {
+    text: formularURL,
+    width: 420,
+    height: 420,
+    correctLevel: QRCode.CorrectLevel.H
+});
+</script>
+
+</body>
+</html>
